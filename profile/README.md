@@ -13,7 +13,7 @@ The SideHustle lobby, Hash, Polyfill and the Palvolve configurator run on a serv
 <!-- TOTAL:START -->
 <!-- Auto-generated from the org's repo topics and releases. Do not edit by hand. -->
 
-[![Nexus](https://img.shields.io/badge/Nexus-128%2C967%20downloads-da8e35)](https://www.nexusmods.com/profile/DooDesch/mods)
+[![Nexus](https://img.shields.io/badge/Nexus-130%2C557%20downloads-da8e35)](https://www.nexusmods.com/profile/DooDesch/mods)
 <!-- TOTAL:END -->
 
 Built with: MelonLoader (Schedule I, Mimesis), BepInEx and Jotunn (Valheim), UE4SS (Palworld)
@@ -26,6 +26,7 @@ Built with: MelonLoader (Schedule I, Mimesis), BepInEx and Jotunn (Valheim), UE4
 <a href="https://github.com/DooDesch-Mods/ScheduleOne-Based" title="Based"><img src="https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Based/main/thunderstore/icon.png" alt="Based" height="64"></a>
 <a href="https://github.com/DooDesch-Mods/ScheduleOne-Chassis" title="Chassis"><img src="https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Chassis/main/thunderstore/icon.png" alt="Chassis" height="64"></a>
 <a href="https://github.com/DooDesch-Mods/ScheduleOne-Clipwise" title="Clipwise"><img src="https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Clipwise/main/thunderstore/icon.png" alt="Clipwise" height="64"></a>
+<a href="https://github.com/DooDesch-Mods/ScheduleOne-Drip" title="Drip"><img src="https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Drip/main/thunderstore/icon.png" alt="Drip" height="64"></a>
 <a href="https://github.com/DooDesch-Mods/ScheduleOne-Hash" title="Hash"><img src="https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Hash/main/thunderstore/icon.png" alt="Hash" height="64"></a>
 <a href="https://github.com/DooDesch-Mods/ScheduleOne-Hotline" title="Hotline"><img src="https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Hotline/main/thunderstore/icon.png" alt="Hotline" height="64"></a>
 <a href="https://github.com/DooDesch-Mods/ScheduleOne-Inkorporated" title="Inkorporated"><img src="https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Inkorporated/main/thunderstore/icon.png" alt="Inkorporated" height="64"></a>
@@ -66,12 +67,12 @@ Built with: MelonLoader (Schedule I, Mimesis), BepInEx and Jotunn (Valheim), UE4
 
 | Date | Game | Mod | Version |
 |---|---|---|---|
-| 2026-12-13 | Schedule I | **[Polyfill](https://github.com/DooDesch-Mods/ScheduleOne-Polyfill)** | [v0.14.1](https://github.com/DooDesch-Mods/ScheduleOne-Polyfill/releases/tag/v0.14.1) |
-| 2026-12-13 | Schedule I | **[Sideload](https://github.com/DooDesch-Mods/ScheduleOne-Sideload)** | [v1.38.2](https://github.com/DooDesch-Mods/ScheduleOne-Sideload/releases/tag/v1.38.2) |
-| 2026-12-12 | Schedule I | **[Based](https://github.com/DooDesch-Mods/ScheduleOne-Based)** | [v1.6.8](https://github.com/DooDesch-Mods/ScheduleOne-Based/releases/tag/v1.6.8) |
-| 2026-12-12 | MMORPG Tycoon 2 | **[ModFramework](https://github.com/DooDesch-Mods/MMORPGTycoon2-ModFramework)** | [v0.6.4](https://github.com/DooDesch-Mods/MMORPGTycoon2-ModFramework/releases/tag/v0.6.4) |
-| 2026-12-11 | Schedule I | **[MapExpansions](https://github.com/DooDesch-Mods/ScheduleOne-MapExpansions)** | [v1.8.6](https://github.com/DooDesch-Mods/ScheduleOne-MapExpansions/releases/tag/v1.8.6) |
-| 2026-12-11 | Schedule I | **[ActuallyWorkingEmployees](https://github.com/DooDesch-Mods/ScheduleOne-ActuallyWorkingEmployees)** | [v1.5.1](https://github.com/DooDesch-Mods/ScheduleOne-ActuallyWorkingEmployees/releases/tag/v1.5.1) |
+| 2026-12-14 | Schedule I | **[Based](https://github.com/DooDesch-Mods/ScheduleOne-Based)** | [v1.7.1](https://github.com/DooDesch-Mods/ScheduleOne-Based/releases/tag/v1.7.1) |
+| 2026-12-14 | The Cabin Game | **[ModSettings](https://github.com/DooDesch-Mods/TheCabinGame-ModSettings)** | [v0.1.5](https://github.com/DooDesch-Mods/TheCabinGame-ModSettings/releases/tag/v0.1.5) |
+| 2026-12-14 | The Cabin Game | **[FastTurns](https://github.com/DooDesch-Mods/TheCabinGame-FastTurns)** | [v0.1.4](https://github.com/DooDesch-Mods/TheCabinGame-FastTurns/releases/tag/v0.1.4) |
+| 2026-12-14 | The Cabin Game | **[ShortEvents](https://github.com/DooDesch-Mods/TheCabinGame-ShortEvents)** | [v0.1.2](https://github.com/DooDesch-Mods/TheCabinGame-ShortEvents/releases/tag/v0.1.2) |
+| 2026-12-14 | The Cabin Game | **[GraphicsProfiles](https://github.com/DooDesch-Mods/TheCabinGame-GraphicsProfiles)** | [v0.2.1](https://github.com/DooDesch-Mods/TheCabinGame-GraphicsProfiles/releases/tag/v0.2.1) |
+| 2026-12-14 | Schedule I | **[Personify](https://github.com/DooDesch-Mods/ScheduleOne-Personify)** | [v2.6.2](https://github.com/DooDesch-Mods/ScheduleOne-Personify/releases/tag/v2.6.2) |
 <!-- RELEASES:END -->
 
 ## Mods
@@ -89,39 +90,40 @@ Built with: MelonLoader (Schedule I, Mimesis), BepInEx and Jotunn (Valheim), UE4
 
 | Mod | What it does | Downloads |
 |---|---|--:|
-| **[Palworld-Palvolve](https://github.com/DooDesch-Mods/Palworld-Palvolve)** | Turn a captured Pal into a related form and keep everything it earned. | [4,489](https://www.nexusmods.com/palworld/mods/3976) |
+| **[Palworld-Palvolve](https://github.com/DooDesch-Mods/Palworld-Palvolve)** | Turn a captured Pal into a related form and keep everything it earned. | [4,500](https://www.nexusmods.com/palworld/mods/3976) |
 
 ### Schedule I
 
 | Mod | What it does | Downloads |
 |---|---|--:|
-| **[ActuallyWorkingEmployees](https://github.com/DooDesch-Mods/ScheduleOne-ActuallyWorkingEmployees)** | Schedule I mod: employees that keep working, with every employee option configurable in a... | [2,893](https://www.nexusmods.com/schedule1/mods/3063) |
-| **[Based](https://github.com/DooDesch-Mods/ScheduleOne-Based)** | Schedule I: buy more room on a property you own and watch a crew build it over several nights. | [9,145](https://www.nexusmods.com/schedule1/mods/3034) |
-| **[Chassis](https://github.com/DooDesch-Mods/ScheduleOne-Chassis)** | Vehicle framework for Schedule I: visible seated occupants, hands on the wheel, first-person... | [7,430](https://www.nexusmods.com/schedule1/mods/2918) |
+| **[ActuallyWorkingEmployees](https://github.com/DooDesch-Mods/ScheduleOne-ActuallyWorkingEmployees)** | Schedule I mod: employees that keep working, with every employee option configurable in a... | [2,934](https://www.nexusmods.com/schedule1/mods/3063) |
+| **[Based](https://github.com/DooDesch-Mods/ScheduleOne-Based)** | Schedule I: buy more room on a property you own and watch a crew build it over several nights. | [9,341](https://www.nexusmods.com/schedule1/mods/3034) |
+| **[Chassis](https://github.com/DooDesch-Mods/ScheduleOne-Chassis)** | Vehicle framework for Schedule I: visible seated occupants, hands on the wheel, first-person... | [7,504](https://www.nexusmods.com/schedule1/mods/2918) |
 | **[Clipwise](https://github.com/DooDesch-Mods/ScheduleOne-Clipwise)** | Category tabs, search, filters and tooltips for the Schedule I management clipboard - and it... | |
+| **[Drip](https://github.com/DooDesch-Mods/ScheduleOne-Drip)** | Spray freehand graffiti in Schedule I, watch it drip, and scrub it off with a sponge. | [14](https://www.nexusmods.com/schedule1/mods/3434) |
 | **[FullHouse](https://github.com/DooDesch-Mods/ScheduleOne-FullHouse)** | Bigger co-op lobbies for Schedule I - raise the 4-player cap (32 by default). MelonLoader mod. | |
-| **[Hash](https://github.com/DooDesch-Mods/ScheduleOne-Hash)** | A terminal instead of the dev console: completion, arguments, output and history, on the... | [324](https://www.nexusmods.com/schedule1/mods/2408) |
+| **[Hash](https://github.com/DooDesch-Mods/ScheduleOne-Hash)** | A terminal instead of the dev console: completion, arguments, output and history, on the... | [325](https://www.nexusmods.com/schedule1/mods/2408) |
 | **[Hotline](https://github.com/DooDesch-Mods/ScheduleOne-Hotline)** | One overlay and one key for every mod's HUD - a framework + compatibility layer for Schedule I. | [330](https://www.nexusmods.com/schedule1/mods/2239) |
-| **[Inkorporated](https://github.com/DooDesch-Mods/ScheduleOne-Inkorporated)** | Custom tattoo framework for Schedule I - mods add tattoos to the in-game tattoo shop via... | [752](https://www.nexusmods.com/schedule1/mods/2214) |
-| **[Inkubator](https://github.com/DooDesch-Mods/ScheduleOne-Inkubator)** | In-game 3D tattoo editor for Schedule I: import PNGs, place them on the character, preview... | [510](https://www.nexusmods.com/schedule1/mods/2233) |
+| **[Inkorporated](https://github.com/DooDesch-Mods/ScheduleOne-Inkorporated)** | Custom tattoo framework for Schedule I - mods add tattoos to the in-game tattoo shop via... | [756](https://www.nexusmods.com/schedule1/mods/2214) |
+| **[Inkubator](https://github.com/DooDesch-Mods/ScheduleOne-Inkubator)** | In-game 3D tattoo editor for Schedule I: import PNGs, place them on the character, preview... | [511](https://www.nexusmods.com/schedule1/mods/2233) |
 | **[Litterally](https://github.com/DooDesch-Mods/ScheduleOne-Litterally)** | Trash performance for Schedule I - the map can hold 100k+ pieces of litter, lag-free. | |
-| **[LooseEnds](https://github.com/DooDesch-Mods/ScheduleOne-LooseEnds)** | Schedule I - NPCs who spot a body call the cops and an investigation kicks off. | [535](https://www.nexusmods.com/schedule1/mods/2948) |
-| **[MapExpansions](https://github.com/DooDesch-Mods/ScheduleOne-MapExpansions)** | IL2CPP framework for map expansions in Schedule I | [8,166](https://www.nexusmods.com/schedule1/mods/3033) |
-| **[Personify](https://github.com/DooDesch-Mods/ScheduleOne-Personify)** | In-game NPC editor for Schedule I - design NPCs live, export Personnel packs. | [802](https://www.nexusmods.com/schedule1/mods/2276) |
-| **[Personnel](https://github.com/DooDesch-Mods/ScheduleOne-Personnel)** | The NPC framework for Schedule I - NPC packs as plain folders, spawned by mods as real S1API... | [15,090](https://www.nexusmods.com/schedule1/mods/2275) |
-| **[Polyfill](https://github.com/DooDesch-Mods/ScheduleOne-Polyfill)** | Keeps older Schedule I mods working after a game update. | [17,073](https://www.nexusmods.com/schedule1/mods/2452) |
+| **[LooseEnds](https://github.com/DooDesch-Mods/ScheduleOne-LooseEnds)** | Schedule I - NPCs who spot a body call the cops and an investigation kicks off. | [541](https://www.nexusmods.com/schedule1/mods/2948) |
+| **[MapExpansions](https://github.com/DooDesch-Mods/ScheduleOne-MapExpansions)** | IL2CPP framework for map expansions in Schedule I | [8,334](https://www.nexusmods.com/schedule1/mods/3033) |
+| **[Personify](https://github.com/DooDesch-Mods/ScheduleOne-Personify)** | In-game NPC editor for Schedule I - design NPCs live, export Personnel packs. | [811](https://www.nexusmods.com/schedule1/mods/2276) |
+| **[Personnel](https://github.com/DooDesch-Mods/ScheduleOne-Personnel)** | The NPC framework for Schedule I - NPC packs as plain folders, spawned by mods as real S1API... | [15,339](https://www.nexusmods.com/schedule1/mods/2275) |
+| **[Polyfill](https://github.com/DooDesch-Mods/ScheduleOne-Polyfill)** | Keeps older Schedule I mods working after a game update. | [17,244](https://www.nexusmods.com/schedule1/mods/2452) |
 | **[PropHunt](https://github.com/DooDesch-Mods/ScheduleOne-PropHunt)** | Multiplayer prop hunt for Schedule I - hide as a prop or hunt them down. | [218](https://www.nexusmods.com/schedule1/mods/2283) |
-| **[Reflash](https://github.com/DooDesch-Mods/ScheduleOne-Reflash)** | Put the in game phone on your real phone. Scan the code in the Connect app and messages, map... | [472](https://www.nexusmods.com/schedule1/mods/2879) |
+| **[Reflash](https://github.com/DooDesch-Mods/ScheduleOne-Reflash)** | Put the in game phone on your real phone. Scan the code in the Connect app and messages, map... | [475](https://www.nexusmods.com/schedule1/mods/2879) |
 | **[Rollin](https://github.com/DooDesch-Mods/ScheduleOne-Rollin)** | Wheelchairs for Schedule I: sit, roll, let a friend push, and tune them with rockets, crowns... | [518](https://www.nexusmods.com/schedule1/mods/2927) |
 | **[RVRepairVan](https://github.com/DooDesch-Mods/ScheduleOne-RVRepairVan)** | Repair your wrecked RV in Schedule I through a tracked questline, with referral haggling and... | |
-| **[SideHustle](https://github.com/DooDesch-Mods/ScheduleOne-SideHustle)** | A main-menu hub that lists installed gamemode mods and launches them without a savegame. | [1,976](https://www.nexusmods.com/schedule1/mods/2232) |
-| **[Sideload](https://github.com/DooDesch-Mods/ScheduleOne-Sideload)** | Write Schedule I mod interfaces as HTML, CSS and JavaScript. | [13,218](https://www.nexusmods.com/schedule1/mods/2360) |
-| **[Siesta](https://github.com/DooDesch-Mods/ScheduleOne-Siesta)** | NPC performance LOD for Schedule I - hides and pauses distant, off-screen NPCs for more FPS... | [7,742](https://www.nexusmods.com/schedule1/mods/2210) |
-| **[Snitch](https://github.com/DooDesch-Mods/ScheduleOne-Snitch)** | A performance profiler for Schedule I - cost + state of NPCs, trash, quests and your own... | [525](https://www.nexusmods.com/schedule1/mods/2222) |
-| **[TightBeam](https://github.com/DooDesch-Mods/ScheduleOne-TightBeam)** | A believable, limited-range handheld flashlight for Schedule I with a cross-mod control API. | [962](https://www.nexusmods.com/schedule1/mods/2255) |
-| **[WhatsDab](https://github.com/DooDesch-Mods/ScheduleOne-WhatsDab)** | Chat on the Schedule I phone. Threads, unread counts, group and one to one, in both... | [1,115](https://www.nexusmods.com/schedule1/mods/2361) |
-| **[Yesla](https://github.com/DooDesch-Mods/ScheduleOne-Yesla)** | An electric sedan for Schedule I that drives you where you send it: Assisted Driving... | [751](https://www.nexusmods.com/schedule1/mods/2880) |
-| **[Yoink](https://github.com/DooDesch-Mods/ScheduleOne-Yoink)** | A hand winch for Schedule I - hook anything at the exact point you aimed at and reel it out... | [6,571](https://www.nexusmods.com/schedule1/mods/2377) |
+| **[SideHustle](https://github.com/DooDesch-Mods/ScheduleOne-SideHustle)** | A main-menu hub that lists installed gamemode mods and launches them without a savegame. | [1,983](https://www.nexusmods.com/schedule1/mods/2232) |
+| **[Sideload](https://github.com/DooDesch-Mods/ScheduleOne-Sideload)** | Write Schedule I mod interfaces as HTML, CSS and JavaScript. | [13,468](https://www.nexusmods.com/schedule1/mods/2360) |
+| **[Siesta](https://github.com/DooDesch-Mods/ScheduleOne-Siesta)** | NPC performance LOD for Schedule I - hides and pauses distant, off-screen NPCs for more FPS... | [7,838](https://www.nexusmods.com/schedule1/mods/2210) |
+| **[Snitch](https://github.com/DooDesch-Mods/ScheduleOne-Snitch)** | A performance profiler for Schedule I - cost + state of NPCs, trash, quests and your own... | [527](https://www.nexusmods.com/schedule1/mods/2222) |
+| **[TightBeam](https://github.com/DooDesch-Mods/ScheduleOne-TightBeam)** | A believable, limited-range handheld flashlight for Schedule I with a cross-mod control API. | [970](https://www.nexusmods.com/schedule1/mods/2255) |
+| **[WhatsDab](https://github.com/DooDesch-Mods/ScheduleOne-WhatsDab)** | Chat on the Schedule I phone. Threads, unread counts, group and one to one, in both... | [1,124](https://www.nexusmods.com/schedule1/mods/2361) |
+| **[Yesla](https://github.com/DooDesch-Mods/ScheduleOne-Yesla)** | An electric sedan for Schedule I that drives you where you send it: Assisted Driving... | [760](https://www.nexusmods.com/schedule1/mods/2880) |
+| **[Yoink](https://github.com/DooDesch-Mods/ScheduleOne-Yoink)** | A hand winch for Schedule I - hook anything at the exact point you aimed at and reel it out... | [6,655](https://www.nexusmods.com/schedule1/mods/2377) |
 
 <details>
 <summary><b>For modders</b> - libraries, shared source and examples (5)</summary>
@@ -142,11 +144,11 @@ Built with: MelonLoader (Schedule I, Mimesis), BepInEx and Jotunn (Valheim), UE4
 |---|---|--:|
 | **[BetterJump](https://github.com/DooDesch-Mods/Mimesis-BetterJump)** | Mimesis - tweakable jumping. | [212](https://www.nexusmods.com/mimesis/mods/5) |
 | **[Boilerplate](https://github.com/DooDesch-Mods/Mimesis-Boilerplate)** | Mimesis - a starter template for building your own mods on MimicAPI. | [10](https://www.nexusmods.com/mimesis/mods/14) |
-| **[EnemyDropLoot](https://github.com/DooDesch-Mods/Mimesis-EnemyDropLoot)** | Mimesis - enemies drop loot. | [378](https://www.nexusmods.com/mimesis/mods/6) |
+| **[EnemyDropLoot](https://github.com/DooDesch-Mods/Mimesis-EnemyDropLoot)** | Mimesis - enemies drop loot. | [379](https://www.nexusmods.com/mimesis/mods/6) |
 | **[FakePlayer](https://github.com/DooDesch-Mods/Mimesis-FakePlayer)** | Mimesis - add fake players to a lobby (handy for testing). | |
-| **[InventoryExpansion](https://github.com/DooDesch-Mods/Mimesis-InventoryExpansion)** | Mimesis - a bigger inventory. | [471](https://www.nexusmods.com/mimesis/mods/8) |
+| **[InventoryExpansion](https://github.com/DooDesch-Mods/Mimesis-InventoryExpansion)** | Mimesis - a bigger inventory. | [472](https://www.nexusmods.com/mimesis/mods/8) |
 | **[MarkerMod](https://github.com/DooDesch-Mods/Mimesis-MarkerMod)** | Mimesis - in-world markers / pings. | [130](https://www.nexusmods.com/mimesis/mods/7) |
-| **[TooManyPlayers](https://github.com/DooDesch-Mods/Mimesis-TooManyPlayers)** | Mimesis - raise the lobby player cap. | [606](https://www.nexusmods.com/mimesis/mods/13) |
+| **[TooManyPlayers](https://github.com/DooDesch-Mods/Mimesis-TooManyPlayers)** | Mimesis - raise the lobby player cap. | [611](https://www.nexusmods.com/mimesis/mods/13) |
 
 ### The Cabin Game
 
