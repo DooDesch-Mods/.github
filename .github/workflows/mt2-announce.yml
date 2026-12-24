@@ -1,0 +1,128 @@
+name: Announce MT2 release
+
+# Posts one Discord message for a published MMORPG Tycoon 2 release.
+# Callers: each mod repository (release event, or a job after its release workflow).
+# The message id is kept as a hidden comment in the release notes, so a release is announced once.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Tag of the published release
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Repository of the release, such as DooDesch-Mods/MMORPGTycoon2-Waves
+        type: string
+        required: true
+      tag:
+        description: Tag of the published release
+        type: string
+        required: true
+      dry_run:
+        description: Show the message and the destination without sending
+        type: boolean
+        default: true
+
+jobs:
+  discord:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: mt2-announce-${{ inputs.repository || github.repository }}-${{ inputs.tag }}
+      cancel-in-progress: false
+    steps:
+      - name: Announce the release in Discord
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
+          REPO: ${{ inputs.repository || github.repository }}
+          TAG: ${{ inputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: |
+          cat > announce.py <<'PY'
+          import json, os, re, subprocess, sys, urllib.error, urllib.request
+
+          repo, tag = os.environ['REPO'], os.environ['TAG']
+          dry = os.environ['DRY_RUN'] == 'true'
+          webhook = os.environ.get('WEBHOOK', '').strip()
+          MARK = '<!-- discord-announced:'
+
+          def gh(*args, stdin=None):
+              return subprocess.run(['gh', *args], input=stdin, check=True, capture_output=True, text=True).stdout
+
+          def discord(url, body=None):
+              request = urllib.request.Request(url, None if body is None else json.dumps(body).encode(),
+                  {'Content-Type': 'application/json', 'User-Agent': 'MT2-release-announcer'})
+              try:
+                  with urllib.request.urlopen(request, timeout=45) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  sys.exit(f'error: Discord returned HTTP {error.code}; check the channel before running again')
+              except (urllib.error.URLError, TimeoutError, ValueError) as error:
+                  # The webhook address is a credential, so it stays out of the log.
+                  sys.exit(f'error: no answer from Discord ({type(error).__name__}); check the channel before running again')
+
+          release = json.loads(gh('api', f'repos/{repo}/releases/tags/{tag}'))
+          body = release.get('body') or ''
+          if release['draft']:
+              sys.exit(f'info: {repo} {tag} is a draft; nothing announced')
+          if MARK in body:
+              print(f'info: {repo} {tag} is already announced; nothing sent')
+              sys.exit(0)
+
+          def read(path):
+              try:
+                  return gh('api', f'repos/{repo}/contents/{path}?ref={tag}', '-H', 'Accept: application/vnd.github.raw')
+              except subprocess.CalledProcessError as error:
+                  print(f'info: {path} not read from {repo}: {error.stderr.strip()}')
+                  return None
+
+          # The README links the mod page. Page 25 is the Framework, which every mod README also links.
+          readme = read('README.md') or ''
+          if repo.endswith('-Vortex'):
+              pages = re.findall(r'nexusmods\.com/site/mods/(\d+)', readme)
+              nexus = f'https://www.nexusmods.com/site/mods/{pages[0]}' if pages else None
+          else:
+              pages = re.findall(r'nexusmods\.com/mmorpgtycoon2/mods/(\d+)', readme)
+              own = [p for p in pages if repo.endswith('-ModFramework') == (p == '25')]
+              nexus = f'https://www.nexusmods.com/mmorpgtycoon2/mods/{own[0]}' if own else None
+          if not nexus:
+              print('info: no Nexus page in the README; the message links GitHub only')
+
+          notes = re.sub(r'<!--.*?-->', '', body, flags=re.S)
+          notes = '\n'.join(line for line in notes.splitlines() if not line.startswith('>'))
+          notes = re.sub(r'^#{1,6}\s+(.+)$', r'**\1**', notes, flags=re.M).strip()
+          if len(notes) > 1400:
+              notes = notes[:1396].rsplit(' ', 1)[0] + '\n...'
+
+          links = f"[GitHub]({release['html_url']})"
+          if nexus:
+              links = f'[Nexus]({nexus}) - {links}'
+          embed = {'title': release['name'] or f"{repo.split('/')[-1]} {tag}", 'url': release['html_url'],
+                   'description': notes, 'color': 8256434, 'fields': [{'name': 'Get it', 'value': links}],
+                   'footer': {'text': f"MMORPG Tycoon 2 - {repo.split('/')[-1]}"}}
+          tree = json.loads(gh('api', f'repos/{repo}/git/trees/{tag}?recursive=1'))['tree']
+          icons = [p for p in ('assets/brand/icon.png', 'assets/icon.png') if any(e['path'] == p for e in tree)]
+          if icons:
+              embed['thumbnail'] = {'url': f'https://raw.githubusercontent.com/{repo}/{tag}/{icons[0]}'}
+
+          if not webhook:
+              sys.exit('error: DISCORD_RELEASE_WEBHOOK is not set; nothing announced')
+          if not webhook.startswith('https://discord.com/api/'):
+              sys.exit('error: DISCORD_RELEASE_WEBHOOK is not a Discord webhook address')
+          if dry:
+              target = discord(webhook)
+              print(f"info: destination https://discord.com/channels/{target.get('guild_id')}/{target['channel_id']}")
+              print(json.dumps(embed, indent=2))
+              print('info: dry run, nothing sent')
+              sys.exit(0)
+
+          message = discord(webhook + '?wait=true', {'allowed_mentions': {'parse': []}, 'embeds': [embed]})
+          print(f"info: announced {repo} {tag} as message {message['id']} in channel {message['channel_id']}")
+          gh('api', '-X', 'PATCH', f"repos/{repo}/releases/{release['id']}", '--input', '-',
+             stdin=json.dumps({'body': f"{body.rstrip()}\n\n{MARK} {message['id']} -->\n"}))
+          PY
+          python3 announce.py
