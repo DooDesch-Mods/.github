@@ -18,7 +18,7 @@ name: Update mod catalog
 
 on:
   schedule:
-    - cron: "17 6 * * *"        # daily
+    - cron: "17 */6 * * *"      # every six hours; GitHub often starts these hours late
   workflow_dispatch: {}
   repository_dispatch:
     types: [catalog-update]      # member repos can POST a dispatch to refresh on release
@@ -82,7 +82,6 @@ jobs:
                   nexusByGame[domain].byId[m.modId] = m;
                 }
                 core.info(`Nexus: ${(body.data?.mods?.nodes || []).length} mod(s) read.`);
-                for (const m of body.data.mods.nodes) core.info(`DIAG ${m.game?.domainName} ${m.modId} ${m.downloads} ${m.name}`);
               } catch (e) {
                 core.warning(`Nexus downloads unavailable, the columns stay empty: ${e.message}`);
               }
@@ -139,9 +138,17 @@ jobs:
               const domain = games[slug] && games[slug].nexus;
               const shelf = domain && nexusByGame[domain];
               if (!shelf) return null;
+              const titlePrefix = games[slug].nexusTitlePrefix;
 
+              // An override is a mod id in the repo's own game, or "<domain>/<id>" for a page that lives elsewhere,
+              // such as a Vortex extension under "site".
               const override = (nexusCfg.overrides || {})[r.name];
-              if (override) return shelf.byId[override] || null;
+              if (override) {
+                const [id, other] = String(override).split('/').reverse();
+                const hit = nexusByGame[other || domain]?.byId[id];
+                if (!hit) core.warning(`The nexus.json override of ${r.name} points to ${override}, which Nexus does not list.`);
+                return hit || null;
+              }
 
               const cut = r.name.indexOf('-');
               const candidates = [r.name];
@@ -149,7 +156,7 @@ jobs:
               if (r.name.includes('-')) candidates.push(r.name.slice(r.name.lastIndexOf('-') + 1));
 
               for (const c of candidates) {
-                const hit = shelf.byName[norm(c)];
+                const hit = shelf.byName[norm(c)] || (titlePrefix && shelf.byName[norm(titlePrefix + c)]);
                 if (hit) return hit;
               }
 
