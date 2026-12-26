@@ -273,14 +273,24 @@ jobs:
             // work itself. Existence is checked per run: a missing file would render as a broken image, which is
             // worse than no picture at all. Height only, so the browser keeps each icon square.
             const iconUrl = r => `https://raw.githubusercontent.com/${org}/${r.name}/${r.default_branch || 'main'}/thunderstore/icon.png`;
+            // Only a 404 means there is no icon. Any other answer (raw.githubusercontent.com throttles these
+            // requests now and then) is tried again, and after that the icon stays as the page has it.
+            const pageBefore = fs.readFileSync(path, 'utf8');
             const hasIcon = async r => {
-              try {
-                const res = await fetch(iconUrl(r), { method: 'HEAD' });
-                return res.ok;
-              } catch (e) {
-                core.warning(`Icon check failed for ${r.name}, the icon is left out: ${e.message}`);
-                return false;
+              let last = '';
+              for (const wait of [0, 2000, 5000]) {
+                if (wait) await new Promise(done => setTimeout(done, wait));
+                try {
+                  const res = await fetch(iconUrl(r), { method: 'HEAD' });
+                  if (res.ok) return true;
+                  if (res.status === 404) return false;
+                  last = `HTTP ${res.status}`;
+                } catch (e) {
+                  last = e.message;
+                }
               }
+              core.warning(`Icon check failed for ${r.name} (${last}), the page keeps what it had.`);
+              return pageBefore.includes(iconUrl(r));
             };
 
             // Same order as the tables below: game by game in the order the headings run, alphabetical by label
