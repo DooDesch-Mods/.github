@@ -82,6 +82,7 @@ jobs:
                   nexusByGame[domain].byId[m.modId] = m;
                 }
                 core.info(`Nexus: ${(body.data?.mods?.nodes || []).length} mod(s) read.`);
+                for (const m of body.data.mods.nodes) core.info(`DIAG ${m.game?.domainName} ${m.modId} ${m.downloads} ${m.name}`);
               } catch (e) {
                 core.warning(`Nexus downloads unavailable, the columns stay empty: ${e.message}`);
               }
