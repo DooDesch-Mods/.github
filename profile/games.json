@@ -1,5 +1,5 @@
 {
-  "_comment": "Optional pretty-names + ordering for the auto-generated mod catalog. Keyed by the game-<slug> topic suffix. A new game works WITHOUT editing this (it falls back to a title-cased name, sorted after the ordered ones) - only add an entry here if you want a custom display name or order. 'nexus' is the game's Nexus domain, which scopes the download lookup to that game; without it the game's table has no numbers. 'nexusTitlePrefix' is a word every Nexus title of that game starts with and the repos do not.",
+  "_comment": "Optional pretty-names + ordering for the auto-generated mod catalog. Keyed by the game-<slug> topic suffix. A new game works WITHOUT editing this (it falls back to a title-cased name, sorted after the ordered ones) - only add an entry here if you want a custom display name or order. 'nexus' is the game's Nexus domain, which scopes the download lookup to that game; without it the game's table has no numbers. 'nexusTitlePrefix' is a word every Nexus title of that game starts with and the repos do not. 'repos' names repositories that belong to the game but carry no game-<slug> topic.",
   "valheim": {
     "name": "Valheim",
     "order": 1,
@@ -13,12 +13,17 @@
   "schedule-i": {
     "name": "Schedule I",
     "order": 3,
-    "nexus": "schedule1"
+    "nexus": "schedule1",
+    "repos": ["ScheduleOne-MarcosBodyshop", "ScheduleOne-NpcCards", "ScheduleOne-Bananacar"]
   },
   "mimesis": {
     "name": "Mimesis",
     "order": 4,
-    "nexus": "mimesis"
+    "nexus": "mimesis",
+    "repos": [
+      "Mimesis-ShotgunPlus", "Mimesis-DoubleBarrelPlus", "Mimesis-TeddyBatPlus",
+      "Mimesis-AmpedBatPlus", "Mimesis-ElectricSwatterPlus", "Mimesis-CrowbarPlus"
+    ]
   },
   "the-cabin-game": {
     "name": "The Cabin Game",
@@ -29,7 +34,11 @@
     "name": "MMORPG Tycoon 2",
     "order": 6,
     "nexus": "mmorpgtycoon2",
-    "nexusTitlePrefix": "MT2"
+    "nexusTitlePrefix": "MT2",
+    "repos": [
+      "MMORPGTycoon2-Vortex", "MMORPGTycoon2-Milestones", "MMORPGTycoon2-Waves",
+      "MMORPGTycoon2-GameMaster", "MMORPGTycoon2-MixedBrush"
+    ]
   },
   "supermarket-together": {
     "name": "Supermarket Together",
