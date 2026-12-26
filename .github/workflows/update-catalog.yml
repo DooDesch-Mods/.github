@@ -5,6 +5,7 @@ name: Update mod catalog
 #
 #   game-<slug>     -> the "Mods" table, grouped and headed by game. New mod = create the repo with a
 #                      description and a game-<slug> topic. New game = just use a new slug.
+#                      A repo without the topic can be named under "repos" of its game in profile/games.json.
 #   for-modders     -> moves a repo into that game's collapsed "For modders" list: libraries, shared source,
 #                      example projects. Things a player never installs on purpose.
 #   doodesch-tool   -> the "Tools and sites" list, for what is not a mod at all.
@@ -90,19 +91,22 @@ jobs:
             const repos = await github.paginate(github.rest.repos.listForOrg, { org, type: 'public', per_page: 100 });
             const live = repos.filter(r => !r.archived && !r.fork && !r.private);
 
+            // The games a repo belongs to: its game-* topics, plus every game that names it under "repos".
+            const gamesOf = r => [...new Set([
+              ...(r.topics || []).filter(t => /^game-./.test(t)).map(t => t.slice('game-'.length)),
+              ...Object.keys(games).filter(slug => (games[slug].repos || []).includes(r.name)),
+            ])];
+
             const groups = {};
             const tools = [];
             for (const r of live) {
-              for (const t of (r.topics || [])) {
-                const m = /^game-(.+)$/.exec(t);
-                if (m) (groups[m[1]] ||= []).push(r);
-                else if (t === TOOL_TOPIC) tools.push(r);
-              }
+              for (const slug of gamesOf(r)) (groups[slug] ||= []).push(r);
+              if ((r.topics || []).includes(TOOL_TOPIC)) tools.push(r);
             }
 
             const untagged = live
               .filter(r => r.name !== '.github')
-              .filter(r => !(r.topics || []).some(t => /^game-/.test(t) || t === TOOL_TOPIC))
+              .filter(r => !gamesOf(r).length && !(r.topics || []).includes(TOOL_TOPIC))
               .map(r => r.name);
             if (untagged.length) {
               core.warning(`Not on the page - no game-* or ${TOOL_TOPIC} topic: ${untagged.join(', ')}`);
