@@ -1,6 +1,6 @@
 # DooDesch Mods 🎮
 
-Mods for Valheim, Palworld, Schedule I and Mimesis. Free, on Thunderstore, Nexus Mods and GitHub Releases.
+Mods for Schedule I, MMORPG Tycoon 2, Palworld, Valheim, Mimesis, The Cabin Game and Supermarket Together. Free, on Thunderstore, Nexus Mods and GitHub Releases.
 
 > 🛟 **Need help or found a bug?** Get support at [support.doodesch.de](https://support.doodesch.de).
 
@@ -16,7 +16,7 @@ The SideHustle lobby, Hash, Polyfill and the Palvolve configurator run on a serv
 [![Nexus](https://img.shields.io/badge/Nexus-147%2C542%20downloads-da8e35)](https://www.nexusmods.com/profile/DooDesch/mods)
 <!-- TOTAL:END -->
 
-Built with: MelonLoader (Schedule I, Mimesis), BepInEx and Jotunn (Valheim), UE4SS (Palworld)
+Built with: MelonLoader (Schedule I, Mimesis), BepInEx (Valheim with Jotunn, Supermarket Together), UE4SS (Palworld, The Cabin Game) and [my own framework](https://github.com/DooDesch-Mods/MMORPGTycoon2-ModFramework) (MMORPG Tycoon 2)
 
 <!-- ICONS:START -->
 <!-- Auto-generated from the org's repo topics and releases. Do not edit by hand. -->
@@ -263,7 +263,7 @@ Not mods. The things around them.
 Easiest: get the mod from its [Nexus Mods page](https://www.nexusmods.com/profile/DooDesch/mods) and install
 it with Vortex. A Thunderstore mod manager ([r2modman](https://thunderstore.io/package/ebkr/r2modman/) or
 Gale) works too and pulls in the mod loader and the right API for you. Manual install
-depends on the game's loader (MelonLoader, BepInEx or UE4SS). Each mod's README has the steps and config
+depends on the game's loader (MelonLoader, BepInEx, UE4SS or the MT2 Mod Framework). Each mod's README has the steps and config
 options.
 
 ## Found a bug or need help?
