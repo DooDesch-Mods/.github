@@ -25,7 +25,8 @@ A release that is already on Thunderstore with the check gets its Thunderstore p
 The next GitHub release must skip that number; the step `DooDesch-Mods/.github/thunderstore/version-guard` in each
 release workflow stops a tag that does not.
 
-A rejected package stays rejected after a new upload until a moderator approves it. To upload one for that review:
+A rejected package stays rejected after a new upload until a moderator approves it. To upload one version for that
+review with the next daily run, add `resubmit=<version>` after the repository in `mods.txt`. By hand instead:
 `gh workflow run thunderstore-daily.yml -R DooDesch-Mods/.github -f upload=true -f only=<repo> -f allow_rejected=true`.
 
 It skips a package that Thunderstore lists as rejected, one that already got an upload today and one that is up

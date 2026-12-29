@@ -8,7 +8,8 @@ in between are never uploaded. Without --upload it only prints what it would do.
 Only the release asset *_thunderstore.zip goes up, the build without the update check (storebuild.py),
 and only when its DLLs carry no trace of it. A release without that asset is skipped.
 
-Skipped: packages Thunderstore lists as rejected (unless --allow-rejected names one mod), packages already uploaded today (German time),
+Skipped: packages Thunderstore lists as rejected (unless mods.txt says resubmit=<version> for exactly
+this version, or --allow-rejected names the mod), packages already uploaded today (German time),
 packages that are up to date. See thunderstore/README.md.
 """
 import argparse
@@ -135,6 +136,19 @@ def resolve(candidates, index):
     return ordered, blocked
 
 
+def read_mods(text):
+    """mods.txt as {repo: version to resubmit although rejected, or None}."""
+    mods = {}
+    for line in text.splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        repo, *options = line.split()
+        if any(not o.startswith("resubmit=") for o in options) or len(options) > 1:
+            raise ValueError(f"mods.txt: cannot read '{line}'")
+        mods[repo] = options[0].split("=", 1)[1] if options else None
+    return mods
+
+
 def release_package(repo, token):
     """The newest release of a repo: the version and content of its Thunderstore package."""
     rel = get_json(f"https://api.github.com/repos/{ORG}/{repo}/releases/latest", token)
@@ -223,8 +237,8 @@ def main():
     if args.upload and not os.environ.get("TCLI_AUTH_TOKEN"):
         sys.exit("TCLI_AUTH_TOKEN is empty: the Thunderstore token is not available here.")
 
-    repos = [line.strip() for line in (HERE / "mods.txt").read_text(encoding="utf-8").splitlines()
-             if line.strip() and not line.startswith("#")]
+    resubmit = read_mods((HERE / "mods.txt").read_text(encoding="utf-8"))
+    repos = list(resubmit)
     if args.only:
         repos = [r for r in repos if r == args.only] or sys.exit(f"{args.only} is not in mods.txt")
 
@@ -237,7 +251,8 @@ def main():
         try:
             cand = release_package(repo, token)
             name = cand["manifest"]["name"]
-            check_listing(index.package(TEAM, name), cand["version"], today, args.allow_rejected)
+            check_listing(index.package(TEAM, name), cand["version"], today,
+                          args.allow_rejected or resubmit[repo] == cand["version"])
             check_package(cand)
             candidates[name] = cand
         except Skip as e:
