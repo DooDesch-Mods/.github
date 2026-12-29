@@ -6,7 +6,7 @@ name: Thunderstore daily upload
 
 on:
   schedule:
-    - cron: '0 18 * * *'
+    - cron: '7 18 * * *'
       timezone: 'Europe/Berlin'
   workflow_dispatch:
     inputs:
@@ -46,7 +46,7 @@ jobs:
           dotnet tool install -g tcli --version 0.2.4
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
-      # Red means the organization secret does not reach this repository, so the 18:00 run could not upload.
+      # Red means the organization secret does not reach this repository, so the 18:07 run could not upload.
       - name: Thunderstore token is available
         env:
           TCLI_AUTH_TOKEN: ${{ secrets.THUNDERSTORE_TOKEN }}
