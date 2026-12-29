@@ -57,6 +57,12 @@ class Listing(unittest.TestCase):
         self.assertIn("today", self.reason(pkg("1.0.0", "2026-12-28T23:30:00Z")))
         self.assertIsNone(self.reason(pkg("1.0.0", "2026-12-28T22:30:00Z")))
 
+    def test_mods_txt(self):
+        text = "# ScheduleOne-A\nScheduleOne-B\nScheduleOne-C resubmit=1.2.4\n"
+        self.assertEqual(daily.read_mods(text), {"ScheduleOne-B": None, "ScheduleOne-C": "1.2.4"})
+        with self.assertRaises(ValueError):
+            daily.read_mods("ScheduleOne-C typo")
+
 
 class Dependencies(unittest.TestCase):
     def test_library_goes_first_and_a_skipped_pin_is_raised(self):
