@@ -1,0 +1,74 @@
+name: Thunderstore daily upload
+
+# At most one Thunderstore update per mod and day. A tag publishes to GitHub and Nexus; this brings
+# Thunderstore up to the newest release once a day. See thunderstore/README.md.
+# It lives in this public repository because the organization secret THUNDERSTORE_TOKEN does not reach private ones.
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+      timezone: 'Europe/Berlin'
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Really upload (off = dry run)
+        type: boolean
+        default: false
+      only:
+        description: One repo from thunderstore/mods.txt (empty = all)
+        default: ''
+  pull_request:
+    paths:
+      - 'thunderstore/**'
+      - '.github/workflows/thunderstore-daily.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thunderstore-daily
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests
+        run: python3 -I thunderstore/daily-upload.test.py
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install tcli
+        run: |
+          dotnet tool install -g tcli --version 0.2.4
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      # Red means the organization secret does not reach this repository, so the 18:00 run could not upload.
+      - name: Thunderstore token is available
+        env:
+          TCLI_AUTH_TOKEN: ${{ secrets.THUNDERSTORE_TOKEN }}
+        run: |
+          if [ -z "$TCLI_AUTH_TOKEN" ]; then echo "::error::THUNDERSTORE_TOKEN is empty in this repository."; exit 1; fi
+
+      - name: Upload to Thunderstore
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TCLI_AUTH_TOKEN: ${{ (github.event_name == 'schedule' || inputs.upload) && secrets.THUNDERSTORE_TOKEN || '' }}
+          UPLOAD: ${{ (github.event_name == 'schedule' || inputs.upload) && '--upload' || '' }}
+          ONLY: ${{ inputs.only }}
+        run: python3 -I thunderstore/daily-upload.py $UPLOAD ${ONLY:+--only "$ONLY"}
+
+  # GitHub switches a schedule off after 60 days without a commit in a public repository. Enabling the
+  # workflow again restarts that clock.
+  keep-schedule:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/thunderstore-daily.yml/enable"
