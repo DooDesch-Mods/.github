@@ -17,6 +17,10 @@ on:
       only:
         description: One repo from thunderstore/mods.txt (empty = all)
         default: ''
+      allow_rejected:
+        description: Upload `only` although Thunderstore rejected it (for a new review)
+        type: boolean
+        default: false
   pull_request:
     paths:
       - 'thunderstore/**'
@@ -35,7 +39,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Tests
-        run: python3 -I thunderstore/daily-upload.test.py
+        run: |
+          python3 -I thunderstore/daily-upload.test.py
+          python3 -I thunderstore/storebuild.test.py
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -59,7 +65,8 @@ jobs:
           TCLI_AUTH_TOKEN: ${{ (github.event_name == 'schedule' || inputs.upload) && secrets.THUNDERSTORE_TOKEN || '' }}
           UPLOAD: ${{ (github.event_name == 'schedule' || inputs.upload) && '--upload' || '' }}
           ONLY: ${{ inputs.only }}
-        run: python3 -I thunderstore/daily-upload.py $UPLOAD ${ONLY:+--only "$ONLY"}
+          REJECTED: ${{ inputs.allow_rejected && '--allow-rejected' || '' }}
+        run: python3 -I thunderstore/daily-upload.py $UPLOAD ${ONLY:+--only "$ONLY"} $REJECTED
 
   # GitHub switches a schedule off after 60 days without a commit in a public repository. Enabling the
   # workflow again restarts that clock.

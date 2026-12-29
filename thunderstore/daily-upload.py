@@ -5,11 +5,15 @@ A tag publishes to GitHub and Nexus only. This script, run daily by
 .github/workflows/thunderstore-daily.yml, brings Thunderstore up to the newest release; the versions
 in between are never uploaded. Without --upload it only prints what it would do.
 
-Skipped: packages Thunderstore lists as rejected, packages already uploaded today (German time),
+Only the release asset *_thunderstore.zip goes up, the build without the update check (storebuild.py),
+and only when its DLLs carry no trace of it. A release without that asset is skipped.
+
+Skipped: packages Thunderstore lists as rejected (unless --allow-rejected names one mod), packages already uploaded today (German time),
 packages that are up to date. See thunderstore/README.md.
 """
 import argparse
 import datetime as dt
+import importlib.util
 import io
 import json
 import os
@@ -28,6 +32,10 @@ COMMUNITY = "schedule-i"
 TS = "https://thunderstore.io"
 BERLIN = ZoneInfo("Europe/Berlin")
 HERE = pathlib.Path(__file__).resolve().parent
+
+_spec = importlib.util.spec_from_file_location("storebuild", HERE / "storebuild.py")
+storebuild = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(storebuild)
 
 
 class Skip(Exception):
@@ -74,11 +82,11 @@ class Index:
         return self.get(f"{TS}/api/experimental/package/{team}/{name}/{version}/") is not None
 
 
-def check_listing(pkg, version, today):
+def check_listing(pkg, version, today, allow_rejected=False):
     """Raise Skip when this release must not go up now."""
     if pkg is None:
         return
-    if any(c.get("review_status") == "rejected" for c in pkg.get("community_listings", [])):
+    if not allow_rejected and any(c.get("review_status") == "rejected" for c in pkg.get("community_listings", [])):
         raise Skip("rejected on Thunderstore")
     latest = pkg["latest"]
     if num(latest["version_number"]) >= num(version):
@@ -128,19 +136,22 @@ def resolve(candidates, index):
 
 
 def release_package(repo, token):
-    """The newest release of a repo: its version and the Thunderstore zip."""
+    """The newest release of a repo: the version and content of its Thunderstore package."""
     rel = get_json(f"https://api.github.com/repos/{ORG}/{repo}/releases/latest", token)
     if rel is None:
         raise Skip("no GitHub release")
-    version = rel["tag_name"].lstrip("v")
-    zips = [a for a in rel["assets"] if a["name"].endswith(f"_{version}.zip")]
+    tag_version = rel["tag_name"].lstrip("v")
+    zips = [a for a in rel["assets"] if a["name"].endswith(storebuild.SUFFIX)]
+    if not zips:
+        raise Skip(f"release {rel['tag_name']} has no *{storebuild.SUFFIX}")
     if len(zips) != 1:
-        raise ValueError(f"expected one *_{version}.zip on release {rel['tag_name']}, found {len(zips)}")
+        raise ValueError(f"expected one *{storebuild.SUFFIX} on release {rel['tag_name']}, found {len(zips)}")
     data = fetch(zips[0]["browser_download_url"], accept="application/octet-stream")
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         manifest = json.loads(z.read("manifest.json").decode("utf-8-sig"))
-    if manifest["version_number"] != version:
-        raise ValueError(f"manifest says {manifest['version_number']}, release is {version}")
+    version = manifest["version_number"]
+    if version not in (tag_version, storebuild.bump(tag_version)):
+        raise ValueError(f"manifest says {version}, release is {tag_version}")
     if len(manifest["description"]) > 250:
         raise ValueError("manifest description is longer than 250 characters")
     return {"version": version, "manifest": manifest, "data": data}
@@ -151,6 +162,9 @@ def check_package(cand):
         missing = {"manifest.json", "icon.png", "README.md"} - set(z.namelist())
     if missing:
         raise ValueError(f"the release zip lacks {', '.join(sorted(missing))}")
+    found = storebuild.problems(cand["data"])
+    if found:
+        raise ValueError("; ".join(found))
 
 
 def write_package(cand, folder):
@@ -200,7 +214,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--upload", action="store_true", help="really upload; without it, only report")
     ap.add_argument("--only", help="one repo from mods.txt, e.g. ScheduleOne-Based")
+    ap.add_argument("--allow-rejected", action="store_true",
+                    help="also upload a rejected package, for a new review; needs --only")
     args = ap.parse_args()
+    if args.allow_rejected and not args.only:
+        ap.error("--allow-rejected needs --only")
 
     if args.upload and not os.environ.get("TCLI_AUTH_TOKEN"):
         sys.exit("TCLI_AUTH_TOKEN is empty: the Thunderstore token is not available here.")
@@ -219,7 +237,7 @@ def main():
         try:
             cand = release_package(repo, token)
             name = cand["manifest"]["name"]
-            check_listing(index.package(TEAM, name), cand["version"], today)
+            check_listing(index.package(TEAM, name), cand["version"], today, args.allow_rejected)
             check_package(cand)
             candidates[name] = cand
         except Skip as e:

@@ -49,6 +49,9 @@ class Listing(unittest.TestCase):
         self.assertIn("up to date", self.reason(pkg("2.0.0")))
         self.assertIn("up to date", self.reason(pkg("10.0.0")))
 
+    def test_rejected_goes_up_only_when_asked(self):
+        daily.check_listing(pkg("1.0.0", status="rejected"), "2.0.0", TODAY, allow_rejected=True)
+
     def test_today_is_german_time(self):
         # 23:30 UTC on the 28th is already the 29th in Germany.
         self.assertIn("today", self.reason(pkg("1.0.0", "2026-12-28T23:30:00Z")))
