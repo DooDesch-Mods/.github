@@ -1,7 +1,7 @@
 # Thunderstore: at most one update per mod and day
 
 A tag `vX.Y.Z` publishes to GitHub and Nexus at once. Thunderstore gets the newest GitHub release once a day,
-at 18:00 German time, by `.github/workflows/thunderstore-daily.yml`. Versions released in between are never
+at 18:07 German time, by `.github/workflows/thunderstore-daily.yml`. Versions released in between are never
 uploaded there. No mod repository uploads to Thunderstore itself.
 
 ```sh
