@@ -21,6 +21,7 @@ ScheduleOne-Personify
 ScheduleOne-Personnel
 ScheduleOne-Polyfill
 ScheduleOne-PropHunt
+ScheduleOne-Radiance
 ScheduleOne-Reflash
 ScheduleOne-Rollin
 ScheduleOne-RVRepairVan
