@@ -1,35 +1,37 @@
 # Repos in DooDesch-Mods whose newest release goes to Thunderstore. A new mod gets its line here with its first release.
-ScheduleOne-ActuallyWorkingEmployees
-ScheduleOne-Bananacar
-ScheduleOne-Based
-ScheduleOne-Chassis
-ScheduleOne-Clipwise
-ScheduleOne-Drip
-ScheduleOne-Filterwise
-ScheduleOne-FullHouse
-ScheduleOne-Hash
-ScheduleOne-Inkorporated
-ScheduleOne-Inkubator
-ScheduleOne-Litterally
-ScheduleOne-LooseEnds
-ScheduleOne-MapExpansions
-ScheduleOne-MarcosBodyshop
-ScheduleOne-NpcCards
-ScheduleOne-Orderwise
-ScheduleOne-Personify
-ScheduleOne-Personnel
-ScheduleOne-Polyfill
-ScheduleOne-PropHunt
-ScheduleOne-Radiance
-ScheduleOne-Reflash
-ScheduleOne-Rollin
-ScheduleOne-RVRepairVan
-ScheduleOne-SideHustle
-ScheduleOne-Sideload
-ScheduleOne-Siesta
-ScheduleOne-Snitch
-ScheduleOne-TightBeam
-ScheduleOne-WhatsDab
-ScheduleOne-WhiteChristmas
-ScheduleOne-Yesla
-ScheduleOne-Yoink
+# HOLD since 2026-12-29: Thunderstore moderators flag the update check built into the mods.
+# Every line stays commented out until that mod's newest GitHub release no longer contains it. Then remove its '#'.
+# ScheduleOne-ActuallyWorkingEmployees
+# ScheduleOne-Bananacar
+# ScheduleOne-Based
+# ScheduleOne-Chassis
+# ScheduleOne-Clipwise
+# ScheduleOne-Drip
+# ScheduleOne-Filterwise
+# ScheduleOne-FullHouse
+# ScheduleOne-Hash
+# ScheduleOne-Inkorporated
+# ScheduleOne-Inkubator
+# ScheduleOne-Litterally
+# ScheduleOne-LooseEnds
+# ScheduleOne-MapExpansions
+# ScheduleOne-MarcosBodyshop
+# ScheduleOne-NpcCards
+# ScheduleOne-Orderwise
+# ScheduleOne-Personify
+# ScheduleOne-Personnel
+# ScheduleOne-Polyfill
+# ScheduleOne-PropHunt
+# ScheduleOne-Radiance
+# ScheduleOne-Reflash
+# ScheduleOne-Rollin
+# ScheduleOne-RVRepairVan
+# ScheduleOne-SideHustle
+# ScheduleOne-Sideload
+# ScheduleOne-Siesta
+# ScheduleOne-Snitch
+# ScheduleOne-TightBeam
+# ScheduleOne-WhatsDab
+# ScheduleOne-WhiteChristmas
+# ScheduleOne-Yesla
+# ScheduleOne-Yoink
