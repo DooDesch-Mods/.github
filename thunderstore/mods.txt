@@ -1,6 +1,6 @@
 # Repos in DooDesch-Mods whose newest release goes to Thunderstore. A new mod gets its line here with its first release.
 # HOLD since 2026-12-29: Thunderstore moderators flag the update check built into the mods.
-# Every line stays commented out until that mod's newest GitHub release no longer contains it. Then remove its '#'.
+# Every line stays commented out until the zip this job uploads for that mod's newest release no longer contains it. Then remove its '#'.
 # ScheduleOne-ActuallyWorkingEmployees
 # ScheduleOne-Bananacar
 # ScheduleOne-Based
