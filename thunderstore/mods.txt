@@ -29,7 +29,7 @@
 # ScheduleOne-SideHustle
 # ScheduleOne-Sideload
 # ScheduleOne-Siesta
-# ScheduleOne-Snitch
+ScheduleOne-Snitch
 # ScheduleOne-TightBeam
 # ScheduleOne-WhatsDab
 # ScheduleOne-WhiteChristmas

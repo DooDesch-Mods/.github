@@ -1,0 +1,88 @@
+name: Thunderstore build
+
+# Called by a mod repository (its .github/workflows/thunderstore.yml) after a release, or by hand for an existing one.
+# Rebuilds the release's DLLs without the update check and attaches *_thunderstore.zip to the release; the daily
+# upload takes only that asset. See thunderstore/README.md.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag; empty = the latest release
+        type: string
+        default: ''
+      projects:
+        description: The csproj files whose DLLs ship, space separated
+        type: string
+        required: true
+      lib:
+        description: Folder of the build libs inside the Workspace repository
+        type: string
+        default: lib
+      build-args:
+        type: string
+        default: ''
+      stash:
+        description: Also check out ScheduleOne-Stash
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  thunderstore:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      TAG_INPUT: ${{ inputs.tag }}
+    steps:
+      - name: Which release
+        id: release
+        run: |
+          TAG="$TAG_INPUT"
+          [ -n "$TAG" ] || TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+
+      # main, not the ref the release was built with: the switch that leaves the check out lives there.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/ScheduleOne-Workspace
+          path: Workspace
+          ssh-key: ${{ secrets.WORKSPACE_TOKEN }}
+
+      - uses: actions/checkout@v4
+        if: ${{ inputs.stash }}
+        with:
+          repository: ${{ github.repository_owner }}/ScheduleOne-Stash
+          path: Stash
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/.github
+          path: dotgithub
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+
+      - name: Build and attach the Thunderstore package
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          PROJECTS: ${{ inputs.projects }}
+          LIB: ${{ inputs.lib }}
+          BUILD_ARGS: ${{ inputs.build-args }}
+        run: |
+          set -euo pipefail
+          PACKAGE=$(python3 -I dotgithub/thunderstore/storebuild.py build --repo "$GITHUB_REPOSITORY" --tag "$TAG" \
+            --source . --lib "Workspace/$LIB" --projects "$PROJECTS" --build-args="$BUILD_ARGS")
+          [ -n "$PACKAGE" ] || exit 0
+          gh release upload "$TAG" "$PACKAGE" --clobber
+          echo "::notice::Attached $(basename "$PACKAGE") to $TAG."

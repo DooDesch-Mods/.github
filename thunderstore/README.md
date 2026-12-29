@@ -11,9 +11,27 @@ gh workflow run thunderstore-daily.yml -R DooDesch-Mods/.github -f upload=true  
 python -I thunderstore/daily-upload.test.py            # tests, no network
 ```
 
+## The Thunderstore package
+
+Thunderstore gets its own build: the moderators flag the update check (the MelonLoader warning `LoaderCheck` and the
+release check `Nudge`), so the asset `<Mod>_<version>_thunderstore.zip` is built with `-p:StoreBuild=thunderstore`.
+GitHub and Nexus keep the normal build. The upload takes only that asset and refuses it when a DLL still carries the
+check.
+
+Each mod repository builds it with `.github/workflows/thunderstore.yml`, which calls `thunderstore-build.yml` here
+after every release. By hand for the latest release: `gh workflow run thunderstore.yml -R DooDesch-Mods/<repo>`.
+
+A release that is already on Thunderstore with the check gets its Thunderstore package as the next patch number.
+The next GitHub release must skip that number; the step `DooDesch-Mods/.github/thunderstore/version-guard` in each
+release workflow stops a tag that does not.
+
+A rejected package stays rejected after a new upload until a moderator approves it. To upload one for that review:
+`gh workflow run thunderstore-daily.yml -R DooDesch-Mods/.github -f upload=true -f only=<repo> -f allow_rejected=true`.
+
 It skips a package that Thunderstore lists as rejected, one that already got an upload today and one that is up
 to date. Libraries go first. A dependency pinned to a version that never reached Thunderstore is raised, in the
 uploaded manifest only, to the newest version of that library. If the library cannot go up, the mod is skipped
 and the report says why.
 
-New mod: add its repository to `mods.txt` with the first release, and copy no `thunderstore` job into its workflow.
+New mod: add its repository to `mods.txt` with the first release, copy `thunderstore.yml` and the version guard from another mod, and add no
+Thunderstore upload job.

@@ -1,0 +1,13 @@
+name: Thunderstore version guard
+description: Fails a release tag whose version number Thunderstore already has (see thunderstore/README.md).
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        if [ -f thunderstore/manifest.json ]; then
+          python3 -I "${{ github.action_path }}/../storebuild.py" guard --manifest thunderstore/manifest.json \
+            --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME"
+        fi
