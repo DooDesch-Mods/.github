@@ -30,6 +30,23 @@ class Version(unittest.TestCase):
             store.package_version("1.2.3", "1.3.0")
 
 
+class Plan(unittest.TestCase):
+    def test_reads_the_release_workflow(self):
+        ref = "a" * 40
+        plan = store.release_plan(f"""
+          repository: ${{{{ github.repository_owner }}}}/ScheduleOne-Workspace
+          ref: {ref}
+          # dotnet build Old.csproj --configuration Release
+          run: dotnet build X.csproj --configuration Debug -f net6.0
+          run: dotnet build X.csproj --configuration Release -f net6.0 /p:WorkspaceLibPath="${{{{ github.workspace }}}}/Workspace/lib/il2cpp" /p:BuildEditor=false
+          run: dotnet build X.csproj --configuration Release /p:StoreBuild=thunderstore
+        """)
+        self.assertEqual(plan, {"projects": ["X.csproj"], "lib": "lib/il2cpp", "workspace_ref": ref, "stash": False,
+                                "args": ["-f", "net6.0", "/p:BuildEditor=false"]})
+        with self.assertRaises(ValueError):
+            store.release_plan("nothing")
+
+
 class Package(unittest.TestCase):
     def test_the_update_check_is_found(self):
         self.assertEqual(store.problems(package(A__dll=b"clean")), [])

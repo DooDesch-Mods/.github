@@ -4,9 +4,12 @@
 Thunderstore's moderators flag the update check, so the DLLs uploaded there are built with
 -p:StoreBuild=thunderstore, which leaves it out. GitHub and Nexus keep the normal build.
 
+  storebuild.py plan --source <checkout of the tag>
+      prints workspace_ref= and stash=, read from the tag's own release workflow
+
   storebuild.py build --repo DooDesch-Mods/ScheduleOne-X --tag v1.2.3 --source <checkout of the tag>
-                      --lib <Workspace lib folder> --projects "X.csproj" [--build-args "-f net6.0"]
-      writes X_<version>_thunderstore.zip and prints its path (nothing when there is nothing to do)
+                      --workspace <Workspace checkout>
+      builds what the release workflow builds, X_<version>_thunderstore.zip and prints its path (nothing when there is nothing to do)
 
   storebuild.py guard --manifest thunderstore/manifest.json --repo ... --tag v1.2.3
       fails when a new release would reuse a version number that Thunderstore already has
@@ -16,7 +19,7 @@ import io
 import json
 import os
 import pathlib
-import shlex
+import re
 import subprocess
 import sys
 import urllib.error
@@ -70,6 +73,33 @@ def package_version(tag_version, published):
     if published == bump(tag_version):
         return None
     raise ValueError(f"Thunderstore already has {published}, newer than the tag {tag_version}")
+
+
+def release_plan(workflow):
+    """What a mod's build-and-release.yml builds, so no repository repeats it elsewhere."""
+    projects, lib, extra = [], "lib", []
+    for line in workflow.replace("\\\n", " ").splitlines():
+        match = re.search(r"dotnet build +(\S+\.csproj)\b(.*)", line)
+        if not match or not re.search(r"(--configuration|-c) +Release\b", line) or line.lstrip().startswith("#"):
+            continue
+        project, rest = match.groups()
+        if project not in projects:
+            projects.append(project)
+        found = re.search(r'WorkspaceLibPath="?\$\{\{ *github\.workspace *\}\}/Workspace/([\w./-]+)', rest)
+        if found:
+            lib = found.group(1)
+        framework = re.search(r" -f +(\S+)", rest)
+        flags = (["-f", framework.group(1)] if framework else []) + re.findall(r"[/-]p:BuildEditor=\w+", rest)
+        extra += [f for f in flags if f not in extra]
+    if not projects:
+        raise ValueError("the release workflow has no 'dotnet build <project> --configuration Release'")
+    ref = re.search(r"ScheduleOne-Workspace\s+(?:\w[\w-]*:.*\s+)*?ref: *([0-9a-f]{40})", workflow)
+    return {"projects": projects, "lib": lib, "args": extra, "workspace_ref": ref.group(1) if ref else "",
+            "stash": "ScheduleOne-Stash" in workflow}
+
+
+def plan_of(source):
+    return release_plan(pathlib.Path(source, ".github/workflows/build-and-release.yml").read_text(encoding="utf-8"))
 
 
 def fetch(url, token=None):
@@ -140,8 +170,8 @@ def repackage(zip_bytes, built, version):
                 lines = data.decode("utf-8-sig").splitlines(keepends=True)
                 data = "".join(l for l in lines if not l.startswith("[![MLVScan")).encode("utf-8")
             dst.writestr(item.filename, data)
-    if set(built) - replaced:
-        raise ValueError(f"the release zip has no {', '.join(sorted(set(built) - replaced))}")
+    if not replaced:
+        raise ValueError(f"the release zip has none of {', '.join(sorted(built))}")
     return out.getvalue()
 
 
@@ -160,8 +190,9 @@ def build(args):
     if version is None:
         print(f"Thunderstore already has the package of {args.tag}.", file=sys.stderr)
         return
-    built = rebuild(args.source, args.projects.split(), os.path.abspath(args.lib), version,
-                    shlex.split(args.build_args))
+    plan = plan_of(args.source)
+    built = rebuild(args.source, plan["projects"], os.path.abspath(os.path.join(args.workspace, plan["lib"])),
+                    version, plan["args"])
     package = repackage(original, built, version)
     found = problems(package)
     if found:
@@ -169,6 +200,12 @@ def build(args):
     path = pathlib.Path(f"{name}_{version}{SUFFIX}").resolve()
     path.write_bytes(package)
     print(path)
+
+
+def show_plan(args):
+    plan = plan_of(args.source)
+    print(f"workspace_ref={plan['workspace_ref']}")
+    print(f"stash={'true' if plan['stash'] else 'false'}")
 
 
 def guard(args):
@@ -184,14 +221,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
     b = sub.add_parser("build")
-    for flag in ("--repo", "--tag", "--source", "--lib", "--projects"):
+    for flag in ("--repo", "--tag", "--source", "--workspace"):
         b.add_argument(flag, required=True)
-    b.add_argument("--build-args", default="")
+    sub.add_parser("plan").add_argument("--source", required=True)
     g = sub.add_parser("guard")
     for flag in ("--repo", "--tag", "--manifest"):
         g.add_argument(flag, required=True)
     args = ap.parse_args()
-    {"build": build, "guard": guard}[args.command](args)
+    {"build": build, "guard": guard, "plan": show_plan}[args.command](args)
 
 
 if __name__ == "__main__":

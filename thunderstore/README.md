@@ -19,7 +19,8 @@ GitHub and Nexus keep the normal build. The upload takes only that asset and ref
 check.
 
 Each mod repository builds it with `.github/workflows/thunderstore.yml`, which calls `thunderstore-build.yml` here
-after every release. By hand for the latest release: `gh workflow run thunderstore.yml -R DooDesch-Mods/<repo>`.
+after every release. What to build, the lib folder and the Workspace pin are read from the release workflow of that
+tag. By hand for the latest release: `gh workflow run thunderstore.yml -R DooDesch-Mods/<repo>`.
 
 A release that is already on Thunderstore with the check gets its Thunderstore package as the next patch number.
 The next GitHub release must skip that number; the step `DooDesch-Mods/.github/thunderstore/version-guard` in each
